@@ -5,6 +5,7 @@ REST API on Express 5, Prisma 7 (SQLite) and Zod 4. Node 24 runs the TypeScript 
 ## Docs
 
 - `PRD.md`: read before you change product behavior (media types, statuses, ratings, completion, user isolation, auth) and before you work on anything in its open questions.
+- `ROADMAP.md`: read before you choose or start the next task.
 
 ## Reuse before writing
 
