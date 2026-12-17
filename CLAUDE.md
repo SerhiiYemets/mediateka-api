@@ -7,6 +7,7 @@ REST API on Express 5, Prisma 7 (SQLite) and Zod 4. Node 24 runs the TypeScript 
 - `PRD.md`: read before you change product behavior (media types, statuses, ratings, completion, user isolation, auth) and before you work on anything in its open questions.
 - `ROADMAP.md`: read before you choose or start the next task.
 - `specs/`: read the feature's spec before you plan, build or review that feature.
+- [`docs/openapi.yaml`](docs/openapi.yaml): the API description, served at `/docs`. When an endpoint changes, update its description together with the code.
 
 ## Reuse before writing
 

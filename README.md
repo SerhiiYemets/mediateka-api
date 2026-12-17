@@ -43,6 +43,12 @@ Stack: Node.js 24, Express 5, Prisma 7 with SQLite, Zod 4.
 
 The demo user has 44 media items.
 
+## API documentation
+
+Start the server and open `http://localhost:3000/docs`. The page describes every endpoint and lets you call the API. To log in, open `POST /auth/login`, press "Try it out", then "Execute": the example body holds the demo user's credentials. The browser keeps the session cookie for the next requests.
+
+The description is in `docs/openapi.yaml`.
+
 ## Try it with curl
 
 The API uses a session cookie. Log in and save the cookie to `cookies.txt`:

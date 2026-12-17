@@ -15,7 +15,7 @@ The feature is done when every item below is true.
 1. `GET /docs` and `GET /docs/` return the Swagger UI page.
 2. `GET /docs/openapi.yaml` returns the content of `docs/openapi.yaml`.
 3. These routes respond without a session and under every `NODE_ENV` value.
-4. Any other path under `/docs` returns `404`.
+4. Paths under `/docs` also serve the local Swagger UI files that the page needs. Any other path under `/docs` returns `404`.
 5. The auth rules of the API stay as they are: every route that requires a session today still requires it.
 6. After `npm install`, the page works with no internet access: the server itself serves every file of the page, and the page sends no requests to external services.
 
@@ -43,10 +43,10 @@ The feature is done when every item below is true.
 
 ### Errors
 
-23. Each endpoint lists every status code it can actually return, with the schema of the response body. Status `500` is the one exception: see item 25.
+23. Each endpoint lists every status code it can actually return, with the schema of the response body. Status `500` is the one exception: see item 25. The body parser errors `400`, `413` and `415` are listed for all 9 API endpoints.
 24. The two error shapes are each defined once and every endpoint refers to them:
     - validation error, status `400`: `{ message, errors: { field: [...] } }`;
-    - other errors (`401`, `404`, `409`): `{ message }`.
+    - other errors (`401`, `404`, `409`, `413`, `415`): `{ message }`.
 25. Status `500` is defined once, as a general unexpected server error. Endpoints do not need to list it.
 26. Every error example matches an actual API response, for example `"Rating is allowed only for completed items"`, `"At least one field is required"`, `"Unrecognized key"`.
 27. Error handling stays as it is.
