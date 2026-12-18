@@ -18,6 +18,7 @@ A REST API for personal use. One user is one person who keeps their own list of 
 - A rating is an integer from 1 to 5.
 - Only a completed item can have a rating.
 - A client can sort the list by rating, highest or lowest first. Items without a rating come last. Without this sort, the list keeps its default order. Details: `specs/sort-by-rating.md`.
+- A client can filter the list by one media type. The filter works together with the status filter, the rating sort and pagination. Details: `specs/filter-by-type.md`.
 
 ### Current behavior in code, not confirmed by the owner
 
@@ -44,7 +45,7 @@ The owner has not decided these. The current code behavior is given for each.
 4. Can the user set `completedAt`? Now: no, it is the time of completion.
 5. Can one user have two items with the same title and type? Now: yes.
 6. Are other media types or statuses needed, for example `dropped`? Now: four types, three statuses.
-7. Does the list need a type filter, search or sorting by fields other than rating? Are the page size limits requirements? Now: status filter only, newest first by default or by rating on request, 20 by default, 100 at most.
+7. Does the list need search or sorting by fields other than rating? Are the page size limits requirements? Now: status filter only, newest first by default or by rating on request, 20 by default, 100 at most.
 8. Is the 7-day session lifetime a requirement? Is "log out everywhere" needed? Now: 7 days, no.
 9. Is account management needed: change email or password, reset the password, delete the account? Now: none.
 10. Security: is a limit on login attempts needed? Is a maximum password length needed? Now: neither exists.
