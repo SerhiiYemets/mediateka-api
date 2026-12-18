@@ -148,6 +148,8 @@ paths:
         Newest first (by `createdAt`, then by `id`). With `sort=rating`, items are ordered by rating in the direction of `order`; items without a rating come last in both directions. Items with the same rating, and items without a rating, stay newest first.
 
         Invalid values of `sort` or `order`, an empty value, a repeated `sort` or `order`, and `order` without `sort=rating` return `400`.
+
+        Invalid values of `type`, an empty value and a repeated `type` return `400`.
       security:
         - sessionCookie: []
       parameters:
@@ -157,6 +159,12 @@ paths:
           description: Return only items with this status.
           schema:
             $ref: "#/components/schemas/MediaStatus"
+        - name: type
+          in: query
+          required: false
+          description: Return only items of this type. One type per request. Case-sensitive.
+          schema:
+            $ref: "#/components/schemas/MediaType"
         - name: page
           in: query
           required: false
