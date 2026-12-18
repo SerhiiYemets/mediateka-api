@@ -28,8 +28,8 @@ A REST API for personal use. One user is one person who keeps their own list of 
 - When an item becomes completed, `completedAt` is set to the current time (`src/media/completion-rule.ts:43`).
 - While an item stays completed, it keeps `completedAt` and keeps its rating unless a new rating is sent (`src/media/completion-rule.ts:35-41`).
 - When an item leaves `completed`, its rating and `completedAt` are erased (`src/media/completion-rule.ts:32`).
-- Another user's item returns 404, the same as a missing item (`src/media/media.service.ts:66-75`, `:104`, `:119-126`).
-- The list is sorted newest first (`src/media/media.service.ts:51`). The default page size is 20, the maximum is 100 (`src/media/media.schema.ts:33-34`).
+- Another user's item returns 404, the same as a missing item (`src/media/media.service.ts:77-86`, `:115`, `:130-137`).
+- By default, the list is sorted newest first (`src/media/media.service.ts:50-53`). The default page size is 20, the maximum is 100 (`src/media/media.schema.ts:34-35`).
 - An email is unique (`prisma/schema.prisma:26`) and is stored in lowercase (`src/auth/auth.schema.ts:3`). A taken email returns 409 (`src/auth/auth.service.ts:47-54`).
 - A password at registration has at least 8 characters (`src/auth/auth.schema.ts:7`).
 - A session lasts 7 days (`src/auth/auth.service.ts:9`). Each login creates a new session (`src/auth/auth.service.ts:69`). Logout ends only the current session (`src/auth/auth.service.ts:73-75`).
@@ -44,7 +44,7 @@ The owner has not decided these. The current code behavior is given for each.
 4. Can the user set `completedAt`? Now: no, it is the time of completion.
 5. Can one user have two items with the same title and type? Now: yes.
 6. Are other media types or statuses needed, for example `dropped`? Now: four types, three statuses.
-7. Does the list need a type filter, search or sorting by fields other than rating? Are the page size limits requirements? Now: status filter only, newest first, 20 by default, 100 at most.
+7. Does the list need a type filter, search or sorting by fields other than rating? Are the page size limits requirements? Now: status filter only, newest first by default or by rating on request, 20 by default, 100 at most.
 8. Is the 7-day session lifetime a requirement? Is "log out everywhere" needed? Now: 7 days, no.
 9. Is account management needed: change email or password, reset the password, delete the account? Now: none.
 10. Security: is a limit on login attempts needed? Is a maximum password length needed? Now: neither exists.

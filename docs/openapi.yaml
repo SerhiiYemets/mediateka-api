@@ -144,7 +144,10 @@ paths:
     get:
       tags: [media]
       summary: List the current user's media items
-      description: Newest first (by `createdAt`, then by `id`).
+      description: |
+        Newest first (by `createdAt`, then by `id`). With `sort=rating`, items are ordered by rating in the direction of `order`; items without a rating come last in both directions. Items with the same rating, and items without a rating, stay newest first.
+
+        Invalid values of `sort` or `order`, an empty value, a repeated `sort` or `order`, and `order` without `sort=rating` return `400`.
       security:
         - sessionCookie: []
       parameters:
@@ -169,6 +172,20 @@ paths:
             minimum: 1
             maximum: 100
             default: 20
+        - name: sort
+          in: query
+          required: false
+          description: Order the items by rating. Case-sensitive.
+          schema:
+            type: string
+            enum: [rating]
+        - name: order
+          in: query
+          required: false
+          description: Direction of the rating sort. Allowed only with `sort=rating`. Defaults to `desc` when `sort=rating`. Case-sensitive.
+          schema:
+            type: string
+            enum: [asc, desc]
       responses:
         "200":
           description: One page of items.
